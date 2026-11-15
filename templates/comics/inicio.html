@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load formato %}
+
+{% block titulo %}Catálogo - Tienda de Cómics{% endblock %}
+
+{% block contenido %}
+<h2>Catálogo</h2>
+
+<div class="grilla">
+    {% for comic in comics %}
+        <div class="tarjeta">
+            <img src="{{ comic.portada.url }}" alt="Portada de {{ comic.titulo }}">
+            <h3>{{ comic.titulo }}</h3>
+            <p>{{ comic.editorial }}</p>
+            <p class="precio">{{ comic.precio|pesos }}</p>
+        </div>
+    {% empty %}
+        <p>No hay cómics disponibles.</p>
+    {% endfor %}
+</div>
+{% endblock %}
