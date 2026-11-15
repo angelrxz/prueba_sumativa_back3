@@ -66,3 +66,24 @@ footer {
     font-weight: bold;
     color: #c62828;
 }
+
+.buscador {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.buscador input, .buscador select, .buscador button {
+    padding: 8px;
+    font-size: 1em;
+}
+
+button {
+    background: #c62828;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
