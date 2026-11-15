@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load formato %}
+
+{% block titulo %}{{ comic.titulo }} - Tienda de Cómics{% endblock %}
+
+{% block contenido %}
+<div class="detalle">
+    <img src="{{ comic.portada.url }}" alt="Portada de {{ comic.titulo }}">
+
+    <div>
+        <h2>{{ comic.titulo }}</h2>
+        <p><strong>Editorial:</strong> {{ comic.editorial }}</p>
+        <p><strong>Autor:</strong> {{ comic.autor }}</p>
+        <p><strong>Tomo:</strong> {{ comic.numero_tomo }}</p>
+        <p><strong>Tapa:</strong> {% if comic.tapa_dura %}Dura{% else %}Blanda{% endif %}</p>
+        <p><strong>Publicación:</strong> {{ comic.fecha_publicacion|date:"d/m/Y" }}</p>
+        <p><strong>Stock:</strong> {{ comic.stock }} ejemplares</p>
+        <p class="precio">{{ comic.precio|pesos }}</p>
+        <p>{{ comic.descripcion }}</p>
+    </div>
+</div>
+
+<p><a href="{% url 'inicio' %}">← Volver al catálogo</a></p>
+{% endblock %}

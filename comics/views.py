@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from .models import Comic, Editorial
 
 
@@ -22,3 +22,9 @@ def inicio(request):
         'editorial_id': editorial_id,
     }
     return render(request, 'comics/inicio.html', contexto)
+
+
+def detalle(request, id):
+    # Si el cómic no existe o no está disponible, responde error 404
+    comic = get_object_or_404(Comic, id=id, disponible=True)
+    return render(request, 'comics/detalle.html', {'comic': comic})

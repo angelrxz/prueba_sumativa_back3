@@ -23,8 +23,10 @@
 <div class="grilla">
     {% for comic in comics %}
         <div class="tarjeta">
-            <img src="{{ comic.portada.url }}" alt="Portada de {{ comic.titulo }}">
-            <h3>{{ comic.titulo }}</h3>
+            <a href="{% url 'detalle' comic.id %}">
+                <img src="{{ comic.portada.url }}" alt="Portada de {{ comic.titulo }}">
+                <h3>{{ comic.titulo }}</h3>
+            </a>
             <p>{{ comic.editorial }}</p>
             <p class="precio">{{ comic.precio|pesos }}</p>
         </div>
