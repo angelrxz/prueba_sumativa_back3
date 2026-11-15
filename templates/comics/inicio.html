@@ -29,6 +29,9 @@
             </a>
             <p>{{ comic.editorial }}</p>
             <p class="precio">{{ comic.precio|pesos }}</p>
+            {% if comic.stock == 0 %}
+                <p class="agotado">Agotado</p>
+            {% endif %}
         </div>
     {% empty %}
         <p>No hay cómics disponibles.</p>

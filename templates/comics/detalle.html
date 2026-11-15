@@ -14,19 +14,27 @@
         <p><strong>Tomo:</strong> {{ comic.numero_tomo }}</p>
         <p><strong>Tapa:</strong> {% if comic.tapa_dura %}Dura{% else %}Blanda{% endif %}</p>
         <p><strong>Publicación:</strong> {{ comic.fecha_publicacion|date:"d/m/Y" }}</p>
-        <p><strong>Stock:</strong> {{ comic.stock }} ejemplares</p>
+        {% if comic.stock > 0 %}
+            <p><strong>Stock:</strong> {{ comic.stock }} ejemplares</p>
+        {% else %}
+            <p class="agotado">Agotado</p>
+        {% endif %}
         <p class="precio">{{ comic.precio|pesos }}</p>
         <p>{{ comic.descripcion }}</p>
     </div>
 </div>
 
 <div class="reserva">
-    <h3>Reservar este cómic</h3>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Reservar</button>
-    </form>
+    {% if comic.stock > 0 %}
+        <h3>Reservar este cómic</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Reservar</button>
+        </form>
+    {% else %}
+        <p>Este cómic está agotado y no se puede reservar.</p>
+    {% endif %}
 </div>
 
 <p><a href="{% url 'inicio' %}">← Volver al catálogo</a></p>

@@ -42,6 +42,19 @@ class ReservaForm(forms.ModelForm):
         labels = {'rut': 'RUT'}
         widgets = {'rut': forms.TextInput(attrs={'placeholder': '12.345.678-5'})}
 
+    def __init__(self, *args, comic=None, **kwargs):
+        # Guardamos el cómic para poder revisar su stock
+        super().__init__(*args, **kwargs)
+        self.comic = comic
+
+    def clean_cantidad(self):
+        cantidad = self.cleaned_data['cantidad']
+        if self.comic and cantidad > self.comic.stock:
+            raise forms.ValidationError(
+                f'No hay stock suficiente. Ejemplares disponibles: {self.comic.stock}'
+            )
+        return cantidad
+
     def clean_rut(self):
         rut = self.cleaned_data['rut']
         if not rut_es_valido(rut):

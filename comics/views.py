@@ -29,14 +29,18 @@ def detalle(request, id):
     # Si el cómic no existe o no está disponible, responde error 404
     comic = get_object_or_404(Comic, id=id, disponible=True)
 
-    if request.method == 'POST':
-        form = ReservaForm(request.POST)
+    if request.method == 'POST' and comic.stock > 0:
+        form = ReservaForm(request.POST, comic=comic)
         if form.is_valid():
             reserva = form.save(commit=False)
             reserva.comic = comic
             reserva.save()
+
+            # Descontamos del stock lo que se reservó
+            comic.stock -= reserva.cantidad
+            comic.save()
             return redirect('detalle', id=comic.id)
     else:
-        form = ReservaForm()
+        form = ReservaForm(comic=comic)
 
     return render(request, 'comics/detalle.html', {'comic': comic, 'form': form})
