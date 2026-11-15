@@ -126,3 +126,18 @@ button {
     border-radius: 5px;
     font-weight: bold;
 }
+
+.comprobante {
+    background: white;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 25px;
+    border-radius: 8px;
+    border-top: 6px solid #2e7d32;
+}
+
+.comprobante .codigo {
+    font-size: 1.6em;
+    font-weight: bold;
+    letter-spacing: 2px;
+}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load formato %}
+
+{% block titulo %}Comprobante {{ reserva.codigo }}{% endblock %}
+
+{% block contenido %}
+<div class="comprobante">
+    <h2>¡Reserva realizada!</h2>
+    <p>Código de reserva:</p>
+    <p class="codigo">{{ reserva.codigo }}</p>
+
+    <p><strong>Cómic:</strong> {{ reserva.comic.titulo }} (tomo {{ reserva.comic.numero_tomo }})</p>
+    <p><strong>Nombre:</strong> {{ reserva.nombre }}</p>
+    <p><strong>RUT:</strong> {{ reserva.rut }}</p>
+    <p><strong>Cantidad:</strong> {{ reserva.cantidad }}</p>
+    <p><strong>Precio unitario:</strong> {{ reserva.comic.precio|pesos }}</p>
+    <p class="precio">Total: {{ reserva.total|pesos }}</p>
+    <p><strong>Fecha y hora:</strong> {{ reserva.fecha|date:"d/m/Y H:i" }}</p>
+
+    <p>Presenta este código al retirar en tienda.</p>
+</div>
+
+<p><a href="{% url 'inicio' %}">← Volver al catálogo</a></p>
+{% endblock %}

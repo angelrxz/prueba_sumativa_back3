@@ -1,6 +1,6 @@
 from django.shortcuts import get_object_or_404, redirect, render
 from .forms import ReservaForm
-from .models import Comic, Editorial
+from .models import Comic, Editorial, Reserva
 
 
 def inicio(request):
@@ -39,8 +39,16 @@ def detalle(request, id):
             # Descontamos del stock lo que se reservó
             comic.stock -= reserva.cantidad
             comic.save()
-            return redirect('detalle', id=comic.id)
+
+            # Redirigimos al comprobante: si la persona recarga esa página,
+            # solo se vuelve a mostrar (GET) y no se crea otra reserva
+            return redirect('comprobante', codigo=reserva.codigo)
     else:
         form = ReservaForm(comic=comic)
 
     return render(request, 'comics/detalle.html', {'comic': comic, 'form': form})
+
+
+def comprobante(request, codigo):
+    reserva = get_object_or_404(Reserva, codigo=codigo)
+    return render(request, 'comics/comprobante.html', {'reserva': reserva})
