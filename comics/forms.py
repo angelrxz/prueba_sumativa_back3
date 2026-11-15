@@ -1,0 +1,49 @@
+from django import forms
+from .models import Reserva
+
+
+def rut_es_valido(rut):
+    """Revisa el formato (12.345.678-5) y el dígito verificador del RUT."""
+    rut = rut.replace('.', '').replace(' ', '').upper()
+    if '-' not in rut:
+        return False
+
+    cuerpo, dv = rut.split('-', 1)
+    if not cuerpo.isdigit() or len(dv) != 1:
+        return False
+
+    # Algoritmo módulo 11: se multiplica cada dígito (de derecha a izquierda)
+    # por 2, 3, 4, 5, 6, 7 y se vuelve a empezar en 2
+    suma = 0
+    multiplicador = 2
+    for digito in reversed(cuerpo):
+        suma += int(digito) * multiplicador
+        multiplicador += 1
+        if multiplicador > 7:
+            multiplicador = 2
+
+    resto = 11 - (suma % 11)
+    if resto == 11:
+        dv_esperado = '0'
+    elif resto == 10:
+        dv_esperado = 'K'
+    else:
+        dv_esperado = str(resto)
+
+    return dv == dv_esperado
+
+
+class ReservaForm(forms.ModelForm):
+    cantidad = forms.IntegerField(min_value=1, max_value=3, initial=1)
+
+    class Meta:
+        model = Reserva
+        fields = ['nombre', 'correo', 'rut', 'cantidad']
+        labels = {'rut': 'RUT'}
+        widgets = {'rut': forms.TextInput(attrs={'placeholder': '12.345.678-5'})}
+
+    def clean_rut(self):
+        rut = self.cleaned_data['rut']
+        if not rut_es_valido(rut):
+            raise forms.ValidationError('El RUT no es válido. Ejemplo: 12.345.678-5')
+        return rut

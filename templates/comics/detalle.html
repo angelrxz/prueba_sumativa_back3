@@ -20,5 +20,14 @@
     </div>
 </div>
 
+<div class="reserva">
+    <h3>Reservar este cómic</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Reservar</button>
+    </form>
+</div>
+
 <p><a href="{% url 'inicio' %}">← Volver al catálogo</a></p>
 {% endblock %}

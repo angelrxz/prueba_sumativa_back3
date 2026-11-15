@@ -1,4 +1,5 @@
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
+from .forms import ReservaForm
 from .models import Comic, Editorial
 
 
@@ -27,4 +28,15 @@ def inicio(request):
 def detalle(request, id):
     # Si el cómic no existe o no está disponible, responde error 404
     comic = get_object_or_404(Comic, id=id, disponible=True)
-    return render(request, 'comics/detalle.html', {'comic': comic})
+
+    if request.method == 'POST':
+        form = ReservaForm(request.POST)
+        if form.is_valid():
+            reserva = form.save(commit=False)
+            reserva.comic = comic
+            reserva.save()
+            return redirect('detalle', id=comic.id)
+    else:
+        form = ReservaForm()
+
+    return render(request, 'comics/detalle.html', {'comic': comic, 'form': form})

@@ -100,3 +100,20 @@ button {
     width: 300px;
     border-radius: 5px;
 }
+
+.reserva {
+    background: white;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.reserva input {
+    padding: 6px;
+    width: 250px;
+}
+
+.errorlist {
+    color: #c62828;
+    font-weight: bold;
+}
