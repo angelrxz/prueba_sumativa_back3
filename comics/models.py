@@ -1,3 +1,5 @@
+import uuid
+
 from django.db import models
 
 
@@ -35,3 +37,30 @@ class Comic(models.Model):
 
     def __str__(self):
         return f'{self.titulo} (tomo {self.numero_tomo})'
+
+
+def generar_codigo():
+    # Código corto y único, por ejemplo: 'A1B2C3D4'
+    return uuid.uuid4().hex[:8].upper()
+
+
+class Reserva(models.Model):
+    # Si se borra el cómic, se borran sus reservas (CASCADE)
+    comic = models.ForeignKey(Comic, on_delete=models.CASCADE, related_name='reservas')
+    codigo = models.CharField(max_length=8, unique=True, default=generar_codigo, editable=False)
+    nombre = models.CharField(max_length=100)
+    correo = models.EmailField()
+    rut = models.CharField(max_length=12)
+    cantidad = models.PositiveIntegerField()
+    fecha = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'reserva'
+        verbose_name_plural = 'reservas'
+        ordering = ['-fecha']
+
+    def __str__(self):
+        return f'Reserva {self.codigo} - {self.nombre}'
+
+    def total(self):
+        return self.comic.precio * self.cantidad

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Editorial, Comic
+from .models import Editorial, Comic, Reserva
 from .templatetags.formato import formato_pesos
 
 
@@ -18,3 +18,10 @@ class ComicAdmin(admin.ModelAdmin):
     @admin.display(description='Precio', ordering='precio')
     def precio_en_pesos(self, obj):
         return formato_pesos(obj.precio)
+
+
+@admin.register(Reserva)
+class ReservaAdmin(admin.ModelAdmin):
+    list_display = ['codigo', 'comic', 'nombre', 'rut', 'cantidad', 'fecha']
+    list_filter = ['comic']
+    search_fields = ['nombre', 'rut']
