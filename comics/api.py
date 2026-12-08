@@ -1,6 +1,6 @@
 from rest_framework import mixins, viewsets
 from rest_framework.exceptions import ValidationError
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import SAFE_METHODS, BasePermission, IsAuthenticated
 from .models import Comic, Editorial, Reserva
 from .serializers import ComicSerializer, EditorialSerializer, ReservaSerializer
 
@@ -11,13 +11,29 @@ class EditorialViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = EditorialSerializer
 
 
-class ComicViewSet(viewsets.ReadOnlyModelViewSet):
-    # Solo lectura: GET /api/comics/ y GET /api/comics/<id>/
+class EsStaffOSoloLectura(BasePermission):
+    """Cualquiera puede leer (GET); solo el staff puede modificar."""
+
+    def has_permission(self, request, view):
+        if request.method in SAFE_METHODS:
+            return True
+        return request.user.is_authenticated and request.user.is_staff
+
+
+class ComicViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin,
+                   mixins.UpdateModelMixin, viewsets.GenericViewSet):
+    # GET para todos y PATCH solo para el staff. Crear, reemplazar (PUT) o eliminar responde 405
     serializer_class = ComicSerializer
+    permission_classes = [EsStaffOSoloLectura]
+    http_method_names = ['get', 'patch', 'head', 'options']
 
     def get_queryset(self):
-        # El público solo ve los cómics disponibles
-        comics = Comic.objects.filter(disponible=True).select_related('editorial')
+        # El staff ve todos los cómics; el público, solo los disponibles
+        if self.request.user.is_staff:
+            comics = Comic.objects.all()
+        else:
+            comics = Comic.objects.filter(disponible=True)
+        comics = comics.select_related('editorial')
 
         # Filtros opcionales en la dirección: /api/comics/?editorial=2&buscar=batman
         editorial = self.request.query_params.get('editorial')
