@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Crear cuenta - Tienda de Cómics{% endblock %}
+
+{% block contenido %}
+<div class="cuenta">
+    <h2>Crear cuenta</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Registrarme</button>
+    </form>
+</div>
+{% endblock %}

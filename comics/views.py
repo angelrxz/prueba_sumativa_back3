@@ -1,5 +1,6 @@
+from django.contrib.auth import login
 from django.shortcuts import get_object_or_404, redirect, render
-from .forms import ReservaForm
+from .forms import RegistroForm, ReservaForm
 from .models import Comic, Editorial, Reserva
 
 
@@ -52,3 +53,18 @@ def detalle(request, id):
 def comprobante(request, codigo):
     reserva = get_object_or_404(Reserva, codigo=codigo)
     return render(request, 'comics/comprobante.html', {'reserva': reserva})
+
+
+
+
+def registro(request):
+    if request.method == 'POST':
+        form = RegistroForm(request.POST)
+        if form.is_valid():
+            usuario = form.save()
+            # Después de crear la cuenta, la persona queda con la sesión iniciada
+            login(request, usuario)
+            return redirect('inicio')
+    else:
+        form = RegistroForm()
+    return render(request, 'registration/registro.html', {'form': form})

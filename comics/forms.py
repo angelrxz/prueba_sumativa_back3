@@ -1,6 +1,7 @@
 from django import forms
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
 from .models import Reserva
-
 
 def rut_es_valido(rut):
     """Revisa el formato (12.345.678-5) y el dígito verificador del RUT."""
@@ -60,3 +61,20 @@ class ReservaForm(forms.ModelForm):
         if not rut_es_valido(rut):
             raise forms.ValidationError('El RUT no es válido. Ejemplo: 12.345.678-5')
         return rut
+    
+
+
+class RegistroForm(UserCreationForm):
+    first_name = forms.CharField(label='Nombre', max_length=150)
+    email = forms.EmailField(label='Correo')
+
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = ['username', 'first_name', 'email']
+
+    def clean_email(self):
+        correo = self.cleaned_data['email'].lower()
+        # El correo no se puede repetir entre cuentas
+        if User.objects.filter(email__iexact=correo).exists():
+            raise forms.ValidationError('Ya existe una cuenta con este correo.')
+        return correo

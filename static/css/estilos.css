@@ -141,3 +141,23 @@ button {
     font-weight: bold;
     letter-spacing: 2px;
 }
+
+
+.cuenta {
+    background: white;
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.cuenta input {
+    padding: 6px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.cuenta .helptext, .cuenta ul {
+    font-size: 0.85em;
+    color: #555;
+}
