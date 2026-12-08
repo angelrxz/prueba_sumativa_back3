@@ -3,6 +3,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from comics.api import ComicViewSet, EditorialViewSet
 
 # El router crea las rutas de la API: /api/editoriales/ y /api/comics/
@@ -12,6 +13,8 @@ router.register('comics', ComicViewSet, basename='api-comic')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtener'),
+    path('api/token/renovar/', TokenRefreshView.as_view(), name='token_renovar'),
     path('api/', include(router.urls)),
     path('', include('comics.urls')),
 ]
