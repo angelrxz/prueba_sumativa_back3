@@ -1,5 +1,6 @@
 import uuid
 
+from django.conf import settings
 from django.db import models
 
 
@@ -47,6 +48,8 @@ def generar_codigo():
 class Reserva(models.Model):
     # Si se borra el cómic, se borran sus reservas (CASCADE)
     comic = models.ForeignKey(Comic, on_delete=models.CASCADE, related_name='reservas')
+        # Cuenta que hizo la reserva. Si se borra la cuenta, se borran sus reservas
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='reservas')
     codigo = models.CharField(max_length=8, unique=True, default=generar_codigo, editable=False)
     nombre = models.CharField(max_length=100)
     correo = models.EmailField()

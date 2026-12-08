@@ -39,7 +39,8 @@ class ReservaForm(forms.ModelForm):
 
     class Meta:
         model = Reserva
-        fields = ['nombre', 'correo', 'rut', 'cantidad']
+        # El nombre y el correo se toman de la cuenta, por eso solo se piden RUT y cantidad
+        fields = ['rut', 'cantidad']
         labels = {'rut': 'RUT'}
         widgets = {'rut': forms.TextInput(attrs={'placeholder': '12.345.678-5'})}
 
@@ -61,7 +62,6 @@ class ReservaForm(forms.ModelForm):
         if not rut_es_valido(rut):
             raise forms.ValidationError('El RUT no es válido. Ejemplo: 12.345.678-5')
         return rut
-    
 
 
 class RegistroForm(UserCreationForm):

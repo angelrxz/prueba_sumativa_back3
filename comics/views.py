@@ -2,6 +2,7 @@ from django.contrib.auth import login
 from django.shortcuts import get_object_or_404, redirect, render
 from .forms import RegistroForm, ReservaForm
 from .models import Comic, Editorial, Reserva
+from django.contrib.auth.views import redirect_to_login
 
 
 def inicio(request):
@@ -31,11 +32,21 @@ def detalle(request, id):
     comic = get_object_or_404(Comic, id=id, disponible=True)
 
     if request.method == 'POST' and comic.stock > 0:
+    # Para reservar hay que iniciar sesión; al entrar, vuelve a este cómic
+        if not request.user.is_authenticated:
+            return redirect_to_login(request.get_full_path())
+
         form = ReservaForm(request.POST, comic=comic)
+        
         if form.is_valid():
             reserva = form.save(commit=False)
             reserva.comic = comic
+            # La reserva queda a nombre de la cuenta que inició sesión
+            reserva.usuario = request.user
+            reserva.nombre = request.user.get_full_name() or request.user.username
+            reserva.correo = request.user.email
             reserva.save()
+            
 
             # Descontamos del stock lo que se reservó
             comic.stock -= reserva.cantidad

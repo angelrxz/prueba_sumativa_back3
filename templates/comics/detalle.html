@@ -25,13 +25,19 @@
 </div>
 
 <div class="reserva">
-    {% if comic.stock > 0 %}
+        {% if comic.stock > 0 %}
         <h3>Reservar este cómic</h3>
-        <form method="post">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Reservar</button>
-        </form>
+        {% if user.is_authenticated %}
+            <p>La reserva quedará a nombre de <strong>{{ user.get_full_name|default:user.username }}</strong> ({{ user.email }}).</p>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Reservar</button>
+            </form>
+        {% else %}
+            <p>Para reservar debes <a href="{% url 'login' %}?next={{ request.path }}">iniciar sesión</a>
+               o <a href="{% url 'registro' %}">crear una cuenta</a>.</p>
+        {% endif %}
     {% else %}
         <p>Este cómic está agotado y no se puede reservar.</p>
     {% endif %}
