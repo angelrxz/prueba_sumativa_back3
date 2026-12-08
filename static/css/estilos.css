@@ -176,3 +176,22 @@ button {
     color: #c62828;
     font-weight: bold;
 }
+
+
+.tabla {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 8px;
+}
+
+.tabla th, .tabla td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.tabla th {
+    background: #c62828;
+    color: white;
+}

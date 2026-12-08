@@ -1,4 +1,5 @@
 from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from .forms import RegistroForm, ReservaForm
 from .models import Comic, Editorial, Reserva
@@ -61,9 +62,19 @@ def detalle(request, id):
     return render(request, 'comics/detalle.html', {'comic': comic, 'form': form})
 
 
+@login_required
 def comprobante(request, codigo):
-    reserva = get_object_or_404(Reserva, codigo=codigo)
+    # Solo se busca entre las reservas de la cuenta que inició sesión:
+    # si el código es de otra cuenta, responde 404
+    reserva = get_object_or_404(Reserva, codigo=codigo, usuario=request.user)
     return render(request, 'comics/comprobante.html', {'reserva': reserva})
+
+
+@login_required
+def mis_reservas(request):
+    # Solo las reservas de esta cuenta, de la más reciente a la más antigua
+    reservas = request.user.reservas.select_related('comic').order_by('-fecha')
+    return render(request, 'comics/mis_reservas.html', {'reservas': reservas})
 
 
 

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load formato %}
+
+{% block titulo %}Mis reservas - Tienda de Cómics{% endblock %}
+
+{% block contenido %}
+<h2>Mis reservas</h2>
+
+{% if reservas %}
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Cómic</th>
+                <th>Cantidad</th>
+                <th>Total</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reserva in reservas %}
+                <tr>
+                    <td><a href="{% url 'comprobante' reserva.codigo %}">{{ reserva.codigo }}</a></td>
+                    <td>{{ reserva.comic.titulo }}</td>
+                    <td>{{ reserva.cantidad }}</td>
+                    <td>{{ reserva.total|pesos }}</td>
+                    <td>{{ reserva.fecha|date:"d/m/Y H:i" }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Todavía no tienes reservas. <a href="{% url 'inicio' %}">Ver el catálogo</a></p>
+{% endif %}
+{% endblock %}

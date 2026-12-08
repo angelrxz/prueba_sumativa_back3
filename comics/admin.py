@@ -22,6 +22,6 @@ class ComicAdmin(admin.ModelAdmin):
 
 @admin.register(Reserva)
 class ReservaAdmin(admin.ModelAdmin):
-    list_display = ['codigo', 'comic', 'nombre', 'rut', 'cantidad', 'fecha']
-    list_filter = ['comic']
-    search_fields = ['nombre', 'rut']
+    list_display = ['codigo', 'comic', 'usuario', 'nombre', 'rut', 'cantidad', 'fecha']
+    list_filter = ['comic', 'usuario']
+    search_fields = ['nombre', 'rut', 'usuario__username']
