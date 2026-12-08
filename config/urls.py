@@ -4,12 +4,13 @@ from django.contrib import admin
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-from comics.api import ComicViewSet, EditorialViewSet
+from comics.api import ComicViewSet, EditorialViewSet, ReservaViewSet
 
 # El router crea las rutas de la API: /api/editoriales/ y /api/comics/
 router = DefaultRouter()
 router.register('editoriales', EditorialViewSet, basename='api-editorial')
 router.register('comics', ComicViewSet, basename='api-comic')
+router.register('reservas', ReservaViewSet, basename='api-reserva')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
