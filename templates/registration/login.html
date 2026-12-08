@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Iniciar sesión - Tienda de Cómics{% endblock %}
+
+{% block contenido %}
+<div class="cuenta">
+    <h2>Iniciar sesión</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit">Entrar</button>
+    </form>
+    <p>¿No tienes cuenta? <a href="{% url 'registro' %}">Regístrate aquí</a></p>
+</div>
+{% endblock %}
