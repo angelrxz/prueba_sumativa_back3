@@ -6,7 +6,7 @@ from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from comics.api import ComicViewSet, EditorialViewSet, ReservaViewSet
 
-# El router crea las rutas de la API: /api/editoriales/ y /api/comics/
+# El router crea las rutas de la API: /api/editoriales/, /api/comics/ y /api/reservas/
 router = DefaultRouter()
 router.register('editoriales', EditorialViewSet, basename='api-editorial')
 router.register('comics', ComicViewSet, basename='api-comic')

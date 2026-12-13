@@ -20,7 +20,7 @@ class ComicSerializer(serializers.ModelSerializer):
         fields = ['id', 'titulo', 'autor', 'editorial', 'numero_tomo', 'tapa_dura',
                   'fecha_publicacion', 'descripcion', 'precio', 'stock', 'agotado',
                   'disponible', 'portada']
-                # Por la API solo se pueden cambiar precio, stock y disponible
+        # Por la API solo se pueden cambiar precio, stock y disponible
         read_only_fields = ['titulo', 'autor', 'numero_tomo', 'tapa_dura',
                             'fecha_publicacion', 'descripcion', 'portada']
 
