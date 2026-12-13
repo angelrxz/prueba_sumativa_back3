@@ -16,7 +16,8 @@ def inicio(request):
 
     if texto:
         comics = comics.filter(titulo__icontains=texto)
-    if editorial_id:
+    # Solo se filtra si llega un número: con ?editorial=abc antes salía error 500
+    if editorial_id.isdigit():
         comics = comics.filter(editorial_id=editorial_id)
 
     contexto = {
