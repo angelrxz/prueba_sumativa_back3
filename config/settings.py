@@ -34,10 +34,24 @@ if not SECRET_KEY:
         'Falta la variable DJANGO_SECRET_KEY. Cree el archivo .env a partir de .env.example.'
     )
 
-# Solo se activa si la variable dice exactamente True; si falta, queda desactivado
+
 DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = []
+def lista_del_entorno(nombre, por_defecto=''):
+    """Convierte un texto como 'a,b' en la lista ['a', 'b']."""
+    texto = os.environ.get(nombre, por_defecto)
+    return [parte.strip() for parte in texto.split(',') if parte.strip()]
+
+
+
+ALLOWED_HOSTS = lista_del_entorno('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1')
+
+
+CSRF_TRUSTED_ORIGINS = lista_del_entorno('DJANGO_CSRF_TRUSTED_ORIGINS')
+
+
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 
 # Application definition
@@ -130,6 +144,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Archivos subidos (portadas de los cómics)
 MEDIA_URL = 'media/'
