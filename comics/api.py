@@ -1,8 +1,17 @@
 from rest_framework import mixins, viewsets
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import MethodNotAllowed, ValidationError
 from rest_framework.permissions import SAFE_METHODS, BasePermission, IsAuthenticated
 from .models import Comic, Editorial, Reserva
 from .serializers import ComicSerializer, EditorialSerializer, ReservaSerializer
+
+
+class MetodoNoPermitidoPrimero:
+
+    def check_permissions(self, request):
+        metodo = request.method.lower()
+        if metodo not in self.http_method_names or not hasattr(self, metodo):
+            raise MethodNotAllowed(request.method)
+        super().check_permissions(request)
 
 
 class EditorialViewSet(viewsets.ReadOnlyModelViewSet):
@@ -20,7 +29,7 @@ class EsStaffOSoloLectura(BasePermission):
         return request.user.is_authenticated and request.user.is_staff
 
 
-class ComicViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin,
+class ComicViewSet(MetodoNoPermitidoPrimero, mixins.ListModelMixin, mixins.RetrieveModelMixin,
                    mixins.UpdateModelMixin, viewsets.GenericViewSet):
     # GET para todos y PATCH solo para el staff. Crear, reemplazar (PUT) o eliminar responde 405
     serializer_class = ComicSerializer
@@ -49,7 +58,7 @@ class ComicViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin,
         return comics
 
 
-class ReservaViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin,
+class ReservaViewSet(MetodoNoPermitidoPrimero, mixins.ListModelMixin, mixins.RetrieveModelMixin,
                      mixins.CreateModelMixin, viewsets.GenericViewSet):
     # Solo listar, ver detalle y crear: modificar o eliminar responde 405
     serializer_class = ReservaSerializer
